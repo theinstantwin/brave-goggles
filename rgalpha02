@@ -1,4 +1,4 @@
-! name: Reading Glasses Alpha V2
+! name: Reading Glasses Alpha V3
 ! description: Show results that minimize opinion, analysis, views, takes, UGC, and partisan websites
 ! public: true
 ! author: theinstantwin
@@ -58,3 +58,4 @@ $discard,site=nationalreview.com
 $discard,site=townhall.com
 $discard,site=jacobin.com
 $discard,site=washingtonexaminer.com
+$discard,site=twitter.com.com
