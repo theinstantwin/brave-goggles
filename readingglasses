@@ -20,7 +20,6 @@ $discard,site=alternet.org
 $discard,site=vox.com
 $discard,site=theblaze.com
 $discard,site=thepostmillennial.com
-$discard,site=theblaze.com
 $discard,site=washingtontimes.com
 $discard,site=thefederalist.com
 $discard,site=slate.com
@@ -39,3 +38,15 @@ $discard,site=westernjournal.com
 $discard,site=thegatewaypundit.com
 $discard,site=freebeacon.com
 $discard,site=dailycaller.com
+
+! Additional exclusions (added 2026-09-15)
+$discard,site=motherjones.com
+$discard,site=spectator.org
+$discard,site=cbn.com
+$discard,site=dailywire.com
+$discard,site=foxnews.com
+$discard,site=ijr.com
+$discard,site=newsmax.com
+$discard,site=oann.com
+$discard,site=thefp.com
+$discard,site=tuckercarlson.com
