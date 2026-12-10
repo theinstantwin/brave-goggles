@@ -1,52 +1,89 @@
 ! name: Reading Glasses
-! description: Rerank results to remove opinion, analysis, views, takes, YouTube, and partisan websites.
+! description: Rerank results to remove opinion, analysis, hot takes, video and social platforms, advocacy outlets, and sites that failed journalistic integrity checks.
 ! public: true
 ! author: theinstantwin
 ! avatar: #0a7c41
 
-! Exclude unverified sources
+! Platforms without editorial review
 $discard,site=medium.com
 $discard,site=youtube.com
 $discard,site=facebook.com
+$discard,site=tiktok.com
+$discard,site=x.com
+$discard,site=twitter.com
+$discard,site=reddit.com
 
-! Exclude Opinions and Analysis
+! Opinion and commentary (matches words in the URL)
 opinion$discard
+/opinion/$discard
 op-ed$discard
 analysis$discard
+ideas$discard
+commentary$discard
+editorial$discard
+column$discard
+perspective$discard
+hot-take$discard
 
+! Clickbait headlines
+slammed$discard,intitle
+slams$discard,intitle
 
-! Exclude AllSides.com Media Bias
-$discard,site=alternet.org
-$discard,site=vox.com
-$discard,site=theblaze.com
-$discard,site=thepostmillennial.com
-$discard,site=washingtontimes.com
-$discard,site=thefederalist.com
-$discard,site=slate.com
-$discard,site=salon.com
-$discard,site=breitbart.com
+! Sites that failed journalistic integrity checks
+! Source: Media Bias/Fact Check (mediabiasfactcheck.com), checked 2026-12-10.
+! Included when Factual Reporting is Mixed or lower, or 3+ failed fact checks.
 $discard,site=americanthinker.com
 $discard,site=bongino.com
-$discard,site=nypost.com
-$discard,site=dailynews.com
-$discard,site=dailykos.com
-$discard,site=crooksandliars.com
-$discard,site=democracynow.org
-$discard,site=talkleft.com
-$discard,site=hotair.com
-$discard,site=westernjournal.com
-$discard,site=thegatewaypundit.com
-$discard,site=freebeacon.com
-$discard,site=dailycaller.com
-
-! Additional exclusions (added 2026-09-15)
-$discard,site=motherjones.com
-$discard,site=spectator.org
+$discard,site=breitbart.com
 $discard,site=cbn.com
+$discard,site=conservativetreehouse.com
+$discard,site=dailycaller.com
 $discard,site=dailywire.com
 $discard,site=foxnews.com
-$discard,site=ijr.com
+$discard,site=freebeacon.com
+$discard,site=meidastouch.com
+$discard,site=newsbusters.org
 $discard,site=newsmax.com
+$discard,site=nypost.com
 $discard,site=oann.com
+$discard,site=occupydemocrats.com
+$discard,site=palmerreport.com
+$discard,site=prageru.com
+$discard,site=spectator.org
+$discard,site=thecharliekirkshow.com
+$discard,site=thefederalist.com
 $discard,site=thefp.com
+$discard,site=thegatewaypundit.com
+$discard,site=thepostmillennial.com
+$discard,site=theblaze.com
+$discard,site=townhall.com
 $discard,site=tuckercarlson.com
+$discard,site=turningpointusa.com
+$discard,site=tyt.com
+$discard,site=washingtontimes.com
+$discard,site=westernjournal.com
+
+! Advocacy and opinion-driven outlets
+$discard,site=alternet.org
+$discard,site=crooked.com
+$discard,site=crooksandliars.com
+$discard,site=dailykos.com
+$discard,site=democracynow.org
+$discard,site=hotair.com
+$discard,site=jacobin.com
+$discard,site=motherjones.com
+$discard,site=nationalreview.com
+$discard,site=rachelmaddow.com
+$discard,site=rawstory.com
+$discard,site=salon.com
+$discard,site=slate.com
+$discard,site=talkleft.com
+$discard,site=vox.com
+$discard,site=wsws.org
+
+! Boosted wire services and public broadcasting
+$boost=2,site=apnews.com
+$boost=2,site=reuters.com
+$boost=2,site=afp.com
+$boost=2,site=aa.com.tr
+$boost=2,site=pbs.org
