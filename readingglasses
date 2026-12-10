@@ -81,6 +81,21 @@ $discard,site=talkleft.com
 $discard,site=vox.com
 $discard,site=wsws.org
 
+! Best-in-class investigative reporting
+! Included with High or Very High factual reporting on Media Bias/Fact Check
+! and a major journalism award (Pulitzer, Polk, Loeb, IRE, duPont-Columbia),
+! checked 2026-12-10.
+$boost=3,site=propublica.org
+$boost=3,site=themarshallproject.org
+$boost=3,site=revealnews.org
+$boost=3,site=icij.org
+$boost=3,site=publicintegrity.org
+$boost=3,site=themarkup.org
+$boost=3,site=insideclimatenews.org
+$boost=3,site=kffhealthnews.org
+$boost=3,site=khn.org
+$boost=3,site=texastribune.org
+
 ! Boosted wire services and public broadcasting
 $boost=2,site=apnews.com
 $boost=2,site=reuters.com
